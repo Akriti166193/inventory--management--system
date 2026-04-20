@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="style.css">
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+
+<div class="navbar">
+  <h2>Inventory System</h2>
+  <div>
+    <a href="/dashboard"><button>Dashboard</button></a>
+    <a href="/products"><button>Products</button></a>
+    <a href="/reports"><button>Reports</button></a>
+    <a href="/settings"><button>Settings</button></a>
+    <button onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<div class="container">
+
+<h2>Reports Dashboard</h2>
+
+<div class="grid">
+
+  <div class="card">
+    <h3>Product Overview</h3>
+    <canvas id="productChart"></canvas>
+  </div>
+
+  <div class="card">
+    <h3>Stock Status</h3>
+    <canvas id="stockChart"></canvas>
+  </div>
+
+</div>
+
+<br>
+
+<div class="card">
+  <h3>Summary</h3>
+  <p>This report shows product distribution and stock insights.</p>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+async function loadCharts() {
+
+  const res = await fetch("http://localhost:5000/api/products");
+  const data = await res.json();
+
+  let categories = {};
+  let lowStock = 0;
+  let okStock = 0;
+
+  data.forEach(p => {
+
+    // category count
+    categories[p.category] = (categories[p.category] || 0) + 1;
+
+    // stock check
+    if (p.quantity <= 2) {
+      lowStock++;
+    } else {
+      okStock++;
+    }
+  });
+
+  // CATEGORY CHART
+  new Chart(document.getElementById("productChart"), {
+    type: "pie",
+    data: {
+      labels: Object.keys(categories),
+      datasets: [{
+        data: Object.values(categories)
+      }]
+    }
+  });
+
+  // STOCK CHART
+  new Chart(document.getElementById("stockChart"), {
+    type: "bar",
+    data: {
+      labels: ["Low Stock", "OK Stock"],
+      datasets: [{
+        data: [lowStock, okStock]
+      }]
+    }
+  });
+}
+
+loadCharts();
+</script>
+
+</body>
+</html>

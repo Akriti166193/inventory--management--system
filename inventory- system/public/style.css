@@ -1,0 +1,102 @@
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #eef2f7;
+}
+
+/* NAVBAR */
+.navbar {
+  background: #007bff;
+  color: white;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.navbar button {
+  background: red;
+  color: white;
+  border: none;
+  padding: 8px;
+}
+
+/* CONTAINER */
+.container {
+  width: 90%;
+  margin: auto;
+  margin-top: 20px;
+}
+
+/* FORM */
+.form {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+input {
+  padding: 10px;
+  margin: 5px;
+  width: 180px;
+}
+
+/* BUTTON */
+button {
+  padding: 8px;
+  background: #007bff;
+  color: white;
+  border: none;
+}
+
+/* CARDS */
+.card {
+  background: white;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 8px;
+  box-shadow: 0 0 5px gray;
+}
+
+/* GRID */
+.grid {
+  display: flex;
+  gap: 10px;
+}
+
+.grid .card {
+  flex: 1;
+  text-align: center;
+}
+
+/* AUTH UI */
+.auth {
+  width: 350px;
+  margin: 120px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  text-align: center;
+}
+.navbar a button {
+  margin-right: 5px;
+}
+/* DASHBOARD BACKGROUND IMAGE */
+body {
+  background-image: url("https://images.unsplash.com/photo-1557683316-973673baf926");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Make dashboard content readable */
+.container {
+  background: rgba(255, 255, 255, 0.85);
+  padding: 20px;
+  border-radius: 10px;
+}
+
+/* Improve card visibility */
+.card {
+  background: rgba(255, 255, 255, 0.95);
+}
